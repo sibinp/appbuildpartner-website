@@ -4,211 +4,491 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>App Build Partner</title>
+  <title>App Build Partner | Your Technical Partner From Idea to Launch</title>
   <meta
     name="description"
-    content="Technical guidance and hands-on implementation for non-tech and first-time founders. Plan, build, deploy and launch your app."
+    content="Practical technical guidance and hands-on implementation for non-tech and first-time founders. Plan, architect, build and launch your app."
   />
 
   <style>
+    :root {
+      --navy: #0b1739;
+      --navy-2: #102451;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --cyan: #06b6d4;
+      --ink: #172033;
+      --muted: #5f6b7c;
+      --surface: #ffffff;
+      --soft: #f5f8ff;
+      --line: #e4eaf4;
+      --shadow: 0 18px 45px rgba(15, 35, 75, 0.10);
+    }
+
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f8f9fb;
-      color: #1f2937;
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
     }
 
     .container {
-      max-width: 960px;
+      width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 24px;
     }
 
     header {
-      padding: 20px 0;
-      font-weight: 700;
-      font-size: 20px;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      padding: 26px 0;
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-email {
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: rgba(255,255,255,.84);
     }
 
     .hero {
-      padding: 90px 0 70px;
-      text-align: center;
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(7, 19, 48, .96) 0%, rgba(9, 28, 68, .91) 45%, rgba(10, 28, 60, .58) 100%),
+        url("assets/images/hero.jpg")
+        center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      right: -180px;
+      bottom: -260px;
+      background: rgba(37, 99, 235, .24);
+      filter: blur(2px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 145px 0 105px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #67e8f9;
+      box-shadow: 0 0 18px rgba(103, 232, 249, .8);
     }
 
     h1 {
-      font-size: clamp(38px, 7vw, 64px);
-      line-height: 1.1;
-      margin: 0 0 20px;
-      color: #111827;
+      max-width: 760px;
+      margin: 0 0 22px;
+      font-size: clamp(44px, 6.4vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
     }
 
-    .subtitle {
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 16px;
+    .hero .subtitle {
+      margin: 0 0 14px;
+      font-size: clamp(21px, 2.5vw, 28px);
+      font-weight: 700;
+      color: #cfe2ff;
     }
 
-    .description {
-      max-width: 680px;
-      margin: 0 auto 32px;
+    .hero .description {
+      max-width: 690px;
+      margin: 0 0 32px;
       font-size: 18px;
-      color: #4b5563;
+      color: rgba(255,255,255,.80);
     }
 
     .button {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 8px;
-      background: #111827;
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 750;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, .30);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--blue-dark);
+      box-shadow: 0 16px 34px rgba(37, 99, 235, .36);
+    }
+
+    .button span {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .services-wrap {
+      position: relative;
+      z-index: 3;
+      margin-top: -58px;
     }
 
     .services {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin: 60px 0;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
     .card {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-      border: 1px solid #e5e7eb;
+      min-height: 225px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.98);
+      box-shadow: var(--shadow);
+    }
+
+    .number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 10px;
+      background: #eaf1ff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .card h3 {
-      margin-top: 0;
+      margin: 0 0 9px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
     }
 
     .section {
-      padding: 50px 0;
+      padding: 96px 0;
     }
 
-    .section h2 {
-      font-size: 30px;
-      margin-bottom: 20px;
+    .section-soft {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(37,99,235,.09), transparent 28%),
+        var(--soft);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .kicker {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+    }
+
+    .section p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .founder-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .founder-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-weight: 650;
+      color: #33405a;
+    }
+
+    .check {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .cta {
+      padding: 88px 0;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta h2 {
+      max-width: 720px;
+      margin: 0 auto 16px;
+      color: #fff;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,.72);
+      font-size: 17px;
     }
 
     footer {
-      margin-top: 60px;
-      padding: 30px 0;
-      border-top: 1px solid #e5e7eb;
-      color: #6b7280;
-      font-size: 14px;
+      padding: 28px 0;
+      background: #071127;
+      color: rgba(255,255,255,.58);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+
+    @media (max-width: 900px) {
+      .services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .nav-email {
+        display: none;
+      }
+
+      .hero {
+        min-height: 650px;
+        background-position: 60% center;
+      }
+
+      .hero-content {
+        padding: 125px 0 105px;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .services-wrap {
+        margin-top: -42px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .cta {
+        padding: 72px 0;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
+  <header>
+    <div class="container nav">
+      <div class="brand">App Build Partner</div>
+      <a class="nav-email" href="mailto:hello@appbuildpartner.com">hello@appbuildpartner.com</a>
+    </div>
+  </header>
 
-    <header>
-      App Build Partner
-    </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="dot"></span> For non-tech & first-time founders</div>
 
-    <main>
+          <h1>Turn your app idea into a launch-ready product.</h1>
 
-      <section class="hero">
-        <h1>Turn your app idea into a launch-ready product.</h1>
+          <p class="subtitle">Your technical partner from idea to launch.</p>
 
-        <div class="subtitle">
-          Your technical partner from idea to launch.
+          <p class="description">
+            Practical technical guidance and hands-on implementation for
+            non-tech and first-time founders building mobile apps and web products.
+          </p>
+
+          <a class="button" href="mailto:hello@appbuildpartner.com?subject=Project%20Discussion">
+            Discuss Your App Idea <span>→</span>
+          </a>
         </div>
+      </div>
+    </section>
 
-        <p class="description">
-          Practical technical guidance and hands-on implementation for
-          non-tech and first-time founders building mobile apps and web products.
-        </p>
-
-        <a
-          class="button"
-          href="mailto:hello@appbuildpartner.com?subject=Project Discussion"
-        >
-          Discuss Your App Idea
-        </a>
-      </section>
-
-      <section class="services">
-
-        <div class="card">
+    <div class="container services-wrap">
+      <section class="services" aria-label="Services">
+        <article class="card">
+          <div class="number">01</div>
           <h3>Plan</h3>
-          <p>
-            Validate technical feasibility, choose the right stack and create
-            a practical implementation plan.
-          </p>
-        </div>
+          <p>Validate technical feasibility, choose the right stack and create a practical implementation plan.</p>
+        </article>
 
-        <div class="card">
+        <article class="card">
+          <div class="number">02</div>
           <h3>Architect</h3>
-          <p>
-            Get guidance on app architecture, backend, cloud, APIs and
-            integrations.
-          </p>
-        </div>
+          <p>Get guidance on app architecture, backend, cloud, APIs and integrations.</p>
+        </article>
 
-        <div class="card">
+        <article class="card">
+          <div class="number">03</div>
           <h3>Build</h3>
-          <p>
-            Hands-on help with mobile apps, web products, integrations and
-            implementation.
-          </p>
-        </div>
+          <p>Hands-on help with mobile apps, web products, integrations and implementation.</p>
+        </article>
 
-        <div class="card">
+        <article class="card">
+          <div class="number">04</div>
           <h3>Launch</h3>
-          <p>
-            Production readiness, signing, analytics, deployment, Play Store
-            and App Store publishing.
-          </p>
+          <p>Production readiness, signing, analytics, deployment, Play Store and App Store publishing.</p>
+        </article>
+      </section>
+    </div>
+
+    <section class="section section-soft">
+      <div class="container section-grid">
+        <div>
+          <div class="kicker">A technical helping hand</div>
+          <h2>Built for founders who need experienced technical support.</h2>
         </div>
 
-      </section>
+        <div>
+          <p>
+            You may have a product idea, an AI-built prototype, or an app already
+            under development but need experienced technical guidance to move
+            forward confidently.
+          </p>
+          <p>
+            App Build Partner helps you make practical technology decisions and
+            get your product closer to production and launch.
+          </p>
 
-      <section class="section">
-        <h2>Built for founders who need a technical helping hand.</h2>
+          <div class="founder-list">
+            <div class="founder-item"><span class="check">✓</span> Non-tech and first-time founders</div>
+            <div class="founder-item"><span class="check">✓</span> AI-built or vibe-coded prototypes that need production readiness</div>
+            <div class="founder-item"><span class="check">✓</span> Small teams that need experienced architecture or launch guidance</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <p>
-          You may have a product idea, an AI-built prototype, or an app already
-          under development but need experienced technical guidance to move
-          forward confidently.
-        </p>
-
-        <p>
-          App Build Partner helps you make practical technology decisions and
-          get your product closer to production and launch.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2>Need help with your app?</h2>
-
-        <p>
-          Tell us what you are building, where you are stuck and what you need
-          help with.
-        </p>
-
-        <a
-          class="button"
-          href="mailto:hello@appbuildpartner.com?subject=Project Discussion"
-        >
-          hello@appbuildpartner.com
+    <section class="cta">
+      <div class="container">
+        <h2>Need help getting your app from idea to launch?</h2>
+        <p>Tell us what you are building, where you are stuck and what you need help with.</p>
+        <a class="button" href="mailto:hello@appbuildpartner.com?subject=Project%20Discussion">
+          hello@appbuildpartner.com <span>→</span>
         </a>
-      </section>
+      </div>
+    </section>
+  </main>
 
-    </main>
-
-    <footer>
-      © 2026 App Build Partner
-    </footer>
-
-  </div>
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 App Build Partner</div>
+    </div>
+  </footer>
 </body>
 </html>
